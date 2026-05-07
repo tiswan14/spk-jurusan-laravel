@@ -18,7 +18,7 @@
              </h2>
 
              <!-- SUBTITLE -->
-             <p class='text-slate-500 mt-2 text-sm leading-relaxed max-w-xs mx-auto'>
+             <p class='text-slate-500 mt-2 text-md leading-relaxed max-w-xs mx-auto'>
 
                  Silakan login menggunakan email dan password
                  yang telah terdaftar.

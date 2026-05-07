@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Dashboard\CriterionController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Dashboard\StudentController;
 
 // ================= GUEST =================
 Route::middleware('guest')->group(function () {
@@ -26,10 +28,38 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [AuthController::class, 'me'])
         ->name('dashboard');
 
+    // STUDENTS
+    Route::get(
+        '/dashboard/siswa',
+        [StudentController::class, 'index'],
+    )->name('dashboard.siswa.index');
+
+
+    // CRITERIA
+    Route::resource(
+        '/dashboard/kriteria',
+        CriterionController::class,
+    )
+        ->parameters([
+            'kriteria' => 'criterion',
+        ])
+        ->except([
+            'create',
+            'edit',
+            'show',
+        ])
+        ->names('dashboard.kriteria');
+
+    // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
 });
 
 // ================= HOME =================
-Route::get('/', fn() => view('welcome'));
+Route::get(
+    '/',
+    fn() => auth()->check()
+    ? redirect()->route('dashboard')
+    : redirect()->route('login'),
+);

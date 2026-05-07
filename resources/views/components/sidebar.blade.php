@@ -37,7 +37,10 @@
 
                 <!-- DASHBOARD -->
                 <a href='{{ route('dashboard') }}'
-                    class='flex items-center px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100 text-sm font-medium'>
+                    class='flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition duration-200
+            {{ request()->routeIs('dashboard')
+                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100'
+                : 'text-slate-600 hover:bg-slate-100' }}'>
                     <i class='fa-solid fa-chart-pie text-base'></i>
 
                     <span class='ml-3'>
@@ -46,8 +49,11 @@
                 </a>
 
                 <!-- DATA SISWA -->
-                <a href='#'
-                    class='flex items-center px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition duration-200 text-sm font-medium'>
+                <a href='{{ route('dashboard.siswa.index') }}'
+                    class='flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition duration-200
+            {{ request()->routeIs('dashboard.siswa.*')
+                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100'
+                : 'text-slate-600 hover:bg-slate-100' }}'>
                     <i class='fa-solid fa-users text-base'></i>
 
                     <span class='ml-3'>
@@ -56,8 +62,11 @@
                 </a>
 
                 <!-- KRITERIA -->
-                <a href='#'
-                    class='flex items-center px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition duration-200 text-sm font-medium'>
+                <a href='{{ route('dashboard.kriteria.index') }}'
+                    class='flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition duration-200
+            {{ request()->routeIs('dashboard.kriteria.*')
+                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100'
+                : 'text-slate-600 hover:bg-slate-100' }}'>
                     <i class='fa-solid fa-list-check text-base'></i>
 
                     <span class='ml-3'>
@@ -67,7 +76,10 @@
 
                 <!-- PENILAIAN -->
                 <a href='#'
-                    class='flex items-center px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition duration-200 text-sm font-medium'>
+                    class='flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition duration-200
+            {{ request()->routeIs('dashboard.penilaian.*')
+                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100'
+                : 'text-slate-600 hover:bg-slate-100' }}'>
                     <i class='fa-solid fa-clipboard-check text-base'></i>
 
                     <span class='ml-3'>
@@ -77,7 +89,10 @@
 
                 <!-- HASIL -->
                 <a href='#'
-                    class='flex items-center px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition duration-200 text-sm font-medium'>
+                    class='flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition duration-200
+            {{ request()->routeIs('dashboard.hasil.*')
+                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100'
+                : 'text-slate-600 hover:bg-slate-100' }}'>
                     <i class='fa-solid fa-chart-line text-base'></i>
 
                     <span class='ml-3'>
@@ -87,7 +102,10 @@
 
                 <!-- LAPORAN -->
                 <a href='#'
-                    class='flex items-center px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-100 transition duration-200 text-sm font-medium'>
+                    class='flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition duration-200
+            {{ request()->routeIs('dashboard.laporan.*')
+                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-100'
+                : 'text-slate-600 hover:bg-slate-100' }}'>
                     <i class='fa-solid fa-file-lines text-base'></i>
 
                     <span class='ml-3'>
